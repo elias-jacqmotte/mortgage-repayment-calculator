@@ -1,61 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
 
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+    rel="stylesheet">
+
+  <script src="calc.js" defer></script>
   <title>Frontend Mentor | Mortgage repayment calculator</title>
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
 </head>
+
 <body>
 
-  Mortgage Calculator
-  Clear All
+  <main>
+    <section id="form">
 
-  Mortgage Amount
+      <header>
+        <h1>Mortgage Calculator</h1>
+        <button type="reset">Clear All</button>
+      </header>
+      <form>
 
-  Mortgage Term
 
-  Interest Rate
+        <div id="mortgage-amount">
+          <label for="mortgage-amount">Mortgage Amount</label>
+          <div>
+            <span>€</span><input type="number" min="1" step="any" name="mortage-amount" required>
+          </div>
+          <p class="error-msg hidden">This field is required</p>
+        </div>
 
-  Mortgage Type
-  Repayment
-  Interest Only
+        <div id="mortgage-term">
+          <label for="mortgage-term">Mortgage Term</label>
+          <div>
+            <input type="number" min="1" step="any" name="mortage-term" required><span>years</span>
+          </div>
+          <p class="error-msg hidden">This field is required</p>
+        </div>
 
-  Calculate Repayments
+        <div id="interest-rate">
+          <label for="interest-rate">Interest Rate</label>
+          <div>
+            <input type="number" min="1" max="200" step="any" name="interest-rate" required><span>%</span>
+          </div>
+          <p class="error-msg hidden">This field is required</p>
+        </div>
 
-  <!-- Empty results start -->
+        <!-- Used saved video from Kevin Powell to get this idea -->
+        <div>
+          <fieldset>
+            <legend>Mortage type</legend>
 
-  Results shown here
+            <div class="form-group">
+              <input type="radio" id="repayment" name="mortgage-type" value="Repayment" required>
+              <label for="repayment">Repayment</label>
+            </div>
+            <div class="form-group">
+              <input type="radio" id="interest" name="mortgage-type" value="Interest only" required>
+              <label for="interest">Interest Only</label>
+            </div>
+          </fieldset>
+          <p class="error-msg hidden">This field is required</p>
+        </div>
 
-  Complete the form and click “calculate repayments” to see what 
-  your monthly repayments would be.
+        <button type="submit"><img src="./assets/images/icon-calculator.svg" alt="calc" width="20px"
+            height="30px">Calculate Repayments</button>
 
-  <!-- Empty results end -->
+      </form>
 
-  <!-- Completed results start -->
+    </section>
 
-  Your results
+    <!-- Empty results start -->
+    <section id="no-result" class="">
+      <img src="./assets/images/illustration-empty.svg" alt="Empty" width="200px" height="200px">
+      <h2>Results shown here</h2>
+      <p>Complete the form and click “calculate repayments” to see what your monthly repayments would be.</p>
+    </section>
+    <!-- Empty results end -->
 
-  Your results are shown below based on the information you provided. 
-  To adjust the results, edit the form and click “calculate repayments” again.
+    <!-- Completed results start -->
+    <section id="result" aria-live="polite" class="hidden">
+      <h2>Your results</h2>
+      <p>Your results are shown below based on the information you provided. To adjust the results, edit the form and
+        click “calculate repayments” again.</p>
 
-  Your monthly repayments
+      <article>
+        <p>Your monthly repayments</p>
+        <h3 class="monthly-repayments"></h3>
+        <hr>
+        <p>Total you'll repay over the term</p>
+        <h4 class="total-repayments"></h4>
+      </article>
+    </section>
 
-  Total you'll repay over the term
+
+  </main>
 
   <!-- Completed results end -->
-  
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </div>
+
+  <footer class="attribution">
+    <p>Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.</p>
+    <p>Coded by <a href="https://github.com/elias-jacqmotte">Elias Jacqmotte</a>.</p>
+  </footer>
 </body>
+
 </html>
